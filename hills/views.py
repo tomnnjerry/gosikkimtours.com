@@ -59,8 +59,11 @@ def img_url(obj):
 
 def org_ld():
     s = settings.SITE
-    return {"@context": "https://schema.org", "@type": "TravelAgency", "name": s["name"], "url": s["url"],
-            "areaServed": ["Sikkim", "Darjeeling", "Kalimpong", "Dooars", "Bhutan"]}
+    ld_info = {"@context": "https://schema.org", "@type": "TravelAgency", "name": s["name"], "url": s["url"],
+               "areaServed": ["Sikkim", "Darjeeling", "Kalimpong", "Dooars", "Bhutan"]}
+    if s.get("phone"):
+        ld_info["telephone"] = s["phone"]
+    return ld_info
 
 
 def _get(store, slug):
